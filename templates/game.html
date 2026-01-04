@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Кликер - Играй!{% endblock %}
+
+{% block content %}
+<div class="game-container">
+    <h2>🎮 Кликер Игра</h2>
+
+    <div class="game-stats">
+        <div class="stat">
+            <p class="stat-label">💰 Баланс</p>
+            <p class="stat-value" id="balance">{{ balance }}</p>
+        </div>
+        <div class="stat">
+            <p class="stat-label">🖱️ Всего кликов</p>
+            <p class="stat-value" id="clicks">{{ clicks }}</p>
+        </div>
+    </div>
+
+    <!-- БОЛЬШАЯ КНОПКА ДЛЯ КЛИКОВ -->
+    <button id="click-button" class="click-button">👆 КЛИК!</button>
+
+    <div class="game-info">
+        <p>💡 Каждый клик = +1 валюта</p>
+    </div>
+</div>
+
+<script>
+    // Получаем элементы со страницы
+    const clickButton = document.getElementById('click-button');
+    const balanceDisplay = document.getElementById('balance');
+    const clicksDisplay = document.getElementById('clicks');
+
+    // Обработчик клика по кнопке
+    clickButton.addEventListener('click', function() {
+        // Отправляем AJAX запрос на сервер
+        fetch('/api/click', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())  // Получаем ответ
+        .then(data => {
+            // Обновляем значения на странице
+            balanceDisplay.textContent = data.balance;
+            clicksDisplay.textContent = data.clicks;
+
+            // Эффект клика (выпрыгивание кнопки)
+            clickButton.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                clickButton.style.transform = 'scale(1)';
+            }, 100);
+        })
+        .catch(error => console.error('Ошибка:', error));
+    });
+</script>
+{% endblock %}

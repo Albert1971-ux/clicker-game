@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация - Кликер{% endblock %}
+
+{% block content %}
+<div class="auth-form">
+    <h2>📝 Регистрация</h2>
+
+    {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="username">Имя пользователя:</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                required
+                placeholder="Введи имя пользователя"
+                minlength="3"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Пароль:</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                placeholder="Введи пароль (минимум 4 символа)"
+                minlength="4"
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
+    </form>
+
+    <p class="auth-link">
+        Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>
+    </p>
+</div>
+{% endblock %}
